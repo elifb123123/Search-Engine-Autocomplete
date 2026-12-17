@@ -2,33 +2,46 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Please enter the name of the input file:");
         Scanner scanner = new Scanner(System.in);
-        String fileName = scanner.nextLine();
+        boolean isLoaded = false;
+        QueryProcessor queryProcessor = new QueryProcessor();
 
-        DatasetLoader loader = new DatasetLoader();
-        loader.loadDataset(fileName);
-        System.out.println(fileName + " loaded successfully.");
+        System.out.println("Welcome to the Search Application!");
+        System.out.println("Please enter 'exit' to quit the application at any time.");
+
+        while (!isLoaded) {
+            System.out.println("Please enter the name of the input file:");
+            String fileName = nextLine(scanner);
+
+            DatasetLoader loader = new DatasetLoader();
+            isLoaded = loader.loadDataset(fileName);
+        }
+
 
 //Choose the search method
         System.out.println("Choose method (1: Baseline, 2: Sparse Table, 3: Fischer-Heun):");
-        int methodChoice = Integer.parseInt(scanner.nextLine());
+        int methodChoice = Integer.parseInt(nextLine(scanner));
 
 // Start the search loop
-while (true ) {
+        while (true) {
             System.out.println("Please enter the prefix to search for(or 'exit' to quit) :");
-            String prefix = scanner.nextLine();
-
-            if (prefix.equals("exit")) {
-                break;
-            }
-
+            String prefix = nextLine(scanner);
             System.out.println("Please enter the number of suggestions to display:");
-            int k = Integer.parseInt(scanner.nextLine());
-            QueryProcessor queryProcessor = new QueryProcessor();
+            int k = Integer.parseInt(nextLine(scanner));
             String results = queryProcessor.search(prefix, k, methodChoice);
             System.out.println(results);
+
         }
-        scanner.close();
+    }
+
+    // Helper method to read the next line and handle 'exit' command.
+    private static String nextLine(Scanner scanner) {
+        String input = scanner.nextLine().trim();
+        if (input.equalsIgnoreCase("exit")) {
+            System.out.println("Exiting...");
+            scanner.close();
+            System.exit(0);
+        }
+        return input;
     }
 }
