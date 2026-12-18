@@ -1,7 +1,10 @@
+package preprocess;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+
 
 
 public class DatasetLoader {
@@ -17,10 +20,11 @@ public class DatasetLoader {
                 String key = parts[0].trim();
                 String value = parts[1].trim();
 
-                // Insert into the CompressedTrie
+                // Insert into CompressedTrie
 
                 trie.insert(key, Long.parseLong(value));
             }
+            trie.buildIndex();
             System.out.println(fileName + " loaded successfully.");
             return trie;
         } catch (IOException e) {

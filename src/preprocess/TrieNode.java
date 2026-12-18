@@ -1,3 +1,5 @@
+package preprocess;
+
 import java.util.TreeMap;
 
 public class TrieNode {
