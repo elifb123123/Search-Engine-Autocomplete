@@ -3,18 +3,19 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        boolean isLoaded = false;
         QueryProcessor queryProcessor = new QueryProcessor();
+        CompressedTrie trie = null;
 
         System.out.println("Welcome to the Search Application!");
         System.out.println("Please enter 'exit' to quit the application at any time.");
 
-        while (!isLoaded) {
+        while (trie == null) {
             System.out.println("Please enter the name of the input file:");
             String fileName = nextLine(scanner);
 
             DatasetLoader loader = new DatasetLoader();
-            isLoaded = loader.loadDataset(fileName);
+            trie = loader.loadDataset(fileName);
+
         }
 
 
@@ -24,7 +25,7 @@ public class Main {
 
 // Start the search loop
         while (true) {
-            System.out.println("Please enter the prefix to search for(or 'exit' to quit) :");
+            System.out.println("Please enter the prefix to search for:");
             String prefix = nextLine(scanner);
             System.out.println("Please enter the number of suggestions to display:");
             int k = Integer.parseInt(nextLine(scanner));

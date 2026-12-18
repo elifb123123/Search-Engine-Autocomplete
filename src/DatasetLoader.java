@@ -5,9 +5,10 @@ import java.nio.charset.StandardCharsets;
 
 
 public class DatasetLoader {
-    public boolean loadDataset(String fileName) {
+    public CompressedTrie loadDataset(String fileName) {
         // Read file and parse
         try (BufferedReader br = new BufferedReader(new FileReader(fileName, StandardCharsets.UTF_8))) {
+            CompressedTrie trie = new CompressedTrie();
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.isBlank()) continue;
@@ -15,12 +16,16 @@ public class DatasetLoader {
                 if (parts.length < 2) continue;
                 String key = parts[0].trim();
                 String value = parts[1].trim();
+
+                // Insert into the CompressedTrie
+
+                trie.insert(key, Long.parseLong(value));
             }
             System.out.println(fileName + " loaded successfully.");
-            return true;
+            return trie;
         } catch (IOException e) {
             System.out.println("Error reading file.");
-            return false;
+            return null;
         }
 
     }
