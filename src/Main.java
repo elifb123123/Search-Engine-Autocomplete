@@ -1,9 +1,11 @@
+import preprocess.DatasetLoader;
+import preprocess.CompressedTrie;
+
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        QueryProcessor queryProcessor = new QueryProcessor();
         CompressedTrie trie = null;
 
         System.out.println("Welcome to the Search Application!");
@@ -24,6 +26,7 @@ public class Main {
         int methodChoice = Integer.parseInt(nextLine(scanner));
 
 // Start the search loop
+        QueryProcessor queryProcessor = new QueryProcessor( trie );
         while (true) {
             System.out.println("Please enter the prefix to search for:");
             String prefix = nextLine(scanner);
